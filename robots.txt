@@ -1,7 +1,7 @@
 # =============================================
 # AI ToolCor Calculator - robots.txt
 # https://calculator.aitoolcor.com
-# Last updated: 2026-06-18
+# Last updated: 2026-12-28
 # =============================================
 
 # ===== DEFAULT: Allow All Crawlers =====

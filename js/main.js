@@ -20,8 +20,8 @@ function getActiveTools() {
         }
     }
     
-    // ✅ Filter out inactive tools
-    return tools.filter(t => t.active !== false);
+    // ✅ Filter out inactive tools and any removed legacy tools
+    return tools.filter(t => t.active !== false && t.slug !== 'currency-converter');
 }
 
 // ===== Render Homepage =====

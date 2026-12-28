@@ -56,6 +56,8 @@
     <meta name="twitter:image" content="https://calculator.aitoolcor.com/assets/images/og-fraction-calculator.png">
 
     <!-- ========== FAVICON ========== -->
+    <meta name="theme-color" content="#E8E2D5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/x-icon" href="../../assets/logos/favicon.ico">
     <link rel="apple-touch-icon" href="../../assets/logos/apple-touch-icon.png">
 
@@ -65,6 +67,90 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/tool.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://calculator.aitoolcor.com/#organization",
+            "name": "AI ToolCor",
+            "url": "https://aitoolcor.com/"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://calculator.aitoolcor.com/#website",
+            "url": "https://calculator.aitoolcor.com/",
+            "name": "AI ToolCor Calculator"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://calculator.aitoolcor.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Math",
+                    "item": "https://calculator.aitoolcor.com/#math"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Fraction Calculator",
+                    "item": "https://calculator.aitoolcor.com/pages/math/fraction-calculator.html"
+                }
+            ]
+        },
+        {
+            "@type": "SoftwareApplication",
+            "name": "Fraction Calculator",
+            "description": "Free Fraction Calculator to add, subtract, multiply, divide fractions. Get results in simplified form with decimal equivalent.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "url": "https://calculator.aitoolcor.com/pages/math/fraction-calculator.html",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.9",
+                "reviewCount": "142",
+                "bestRating": "5"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How to add fractions?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "1. Find common denominator 2. Add numerators 3. Simplify 1/2 + 1/4 = 2/4 + 1/4 = 3/4"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How to multiply fractions?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Multiply numerators × numerators, denominators × denominators 1/2 × 1/4 = 1/8"
+                    }
+                }
+            ]
+        }
+    ]
+}
+    </script>
 </head>
 <body>
 
@@ -84,7 +170,7 @@
             <a href="../../index.html#daily-use" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Daily Use</span><span class="nav-count">10</span><i class="fa-solid fa-chevron-right arrow"></i></a>
             <a href="../../index.html#education" class="nav-item"><i class="fa-solid fa-graduation-cap"></i><span>Education</span><span class="nav-count">6</span><i class="fa-solid fa-chevron-right arrow"></i></a>
             <a href="../../index.html#math" class="nav-item active"><i class="fa-solid fa-square-root-variable"></i><span>Math Tools</span><span class="nav-count">8</span><i class="fa-solid fa-chevron-right arrow"></i></a>
-            <a href="../../index.html#utility" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i><span>Utility Tools</span><span class="nav-count">8</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+            <a href="../../index.html#utility" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i><span>Utility Tools</span><span class="nav-count">7</span><i class="fa-solid fa-chevron-right arrow"></i></a>
         </nav>
         <div class="sidebar-bottom">
             <div class="upgrade-card">

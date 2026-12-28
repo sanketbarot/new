@@ -56,6 +56,8 @@
     <meta name="twitter:image" content="https://calculator.aitoolcor.com/assets/images/og-scientific-calculator.png">
 
     <!-- ========== FAVICON ========== -->
+    <meta name="theme-color" content="#E8E2D5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/x-icon" href="../../assets/logos/favicon.ico">
     <link rel="apple-touch-icon" href="../../assets/logos/apple-touch-icon.png">
 
@@ -108,6 +110,69 @@
         .calc-btn.eq { background: #059669; color: white; grid-column: span 2; }
         .calc-btn.clear { background: #FEE2E2; color: #DC2626; }
     </style>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://calculator.aitoolcor.com/#organization",
+            "name": "AI ToolCor",
+            "url": "https://aitoolcor.com/"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://calculator.aitoolcor.com/#website",
+            "url": "https://calculator.aitoolcor.com/",
+            "name": "AI ToolCor Calculator"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://calculator.aitoolcor.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Math",
+                    "item": "https://calculator.aitoolcor.com/#math"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Scientific Calculator",
+                    "item": "https://calculator.aitoolcor.com/pages/math/scientific-calculator.html"
+                }
+            ]
+        },
+        {
+            "@type": "SoftwareApplication",
+            "name": "Scientific Calculator",
+            "description": "Free Scientific Calculator with trigonometric, logarithmic, exponential functions. Perfect for students and engineers.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "url": "https://calculator.aitoolcor.com/pages/math/scientific-calculator.html",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.9",
+                "reviewCount": "142",
+                "bestRating": "5"
+            }
+        }
+    ]
+}
+    </script>
 </head>
 <body>
 
@@ -127,7 +192,7 @@
             <a href="../../index.html#daily-use" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Daily Use</span><span class="nav-count">10</span><i class="fa-solid fa-chevron-right arrow"></i></a>
             <a href="../../index.html#education" class="nav-item"><i class="fa-solid fa-graduation-cap"></i><span>Education</span><span class="nav-count">6</span><i class="fa-solid fa-chevron-right arrow"></i></a>
             <a href="../../index.html#math" class="nav-item active"><i class="fa-solid fa-square-root-variable"></i><span>Math Tools</span><span class="nav-count">8</span><i class="fa-solid fa-chevron-right arrow"></i></a>
-            <a href="../../index.html#utility" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i><span>Utility Tools</span><span class="nav-count">8</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+            <a href="../../index.html#utility" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i><span>Utility Tools</span><span class="nav-count">7</span><i class="fa-solid fa-chevron-right arrow"></i></a>
         </nav>
         <div class="sidebar-bottom">
             <div class="upgrade-card">

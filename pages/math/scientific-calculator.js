@@ -4,7 +4,7 @@ let calcExpr = '';
 let calcHistory = '';
 
 function appendCalc(val) {
-    if (calcExpr === '0' && !'+-*/.'.includes(val)) {
+    if (calcExpr === 'Error' || (calcExpr === '0' && !'+-*/.'.includes(val))) {
         calcExpr = val;
     } else {
         calcExpr += val;
@@ -19,26 +19,41 @@ function clearCalc() {
 }
 
 function backspaceCalc() {
-    calcExpr = calcExpr.slice(0, -1);
+    if (calcExpr === 'Error') {
+        calcExpr = '';
+    } else {
+        calcExpr = calcExpr.slice(0, -1);
+    }
     updateDisplay();
 }
 
 function factorial(n) {
-    if (n < 0) return NaN;
+    if (n < 0 || !Number.isInteger(n)) return NaN;
+    if (n > 170) return Infinity;
     if (n === 0 || n === 1) return 1;
     let result = 1;
     for (let i = 2; i <= n; i++) result *= i;
     return result;
 }
 
+function safeEvalMath(expr) {
+    // Allow only numbers, operators, parentheses, Math.* functions/constants, and whitespace
+    const sanitized = expr.replace(/Math\.(sin|cos|tan|asin|acos|atan|sqrt|cbrt|log10|log2|log|exp|abs|pow|floor|ceil|round|PI|E)/g, '');
+    if (/[^0-9+\-*/().,%\s]/.test(sanitized)) {
+        throw new Error('Invalid expression');
+    }
+    return Function('"use strict"; return (' + expr + ')')();
+}
+
 function calculateCalc() {
     try {
         let expr = calcExpr;
+        if (!expr) return;
         // Handle factorial
-        expr = expr.replace(/(\d+)!/g, (m, n) => factorial(parseInt(n)));
-        
-        const result = eval(expr);
-        if (isNaN(result) || !isFinite(result)) {
+        expr = expr.replace(/(\d+)!/g, (m, n) => factorial(parseInt(n, 10)));
+
+        const result = safeEvalMath(expr);
+        if (typeof result !== 'number' || isNaN(result) || !isFinite(result)) {
             calcExpr = 'Error';
         } else {
             calcHistory = calcExpr + ' =';

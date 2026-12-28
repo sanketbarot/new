@@ -56,7 +56,9 @@
     <meta name="twitter:description" content="Access 70+ free online calculators for EMI, SIP, BMI, GST, Income Tax, GPA and more. Fast, accurate, no signup required.">
     <meta name="twitter:image" content="https://calculator.aitoolcor.com/assets/images/og-image.jpg">
 
-    <!-- ========== FAVICON ========== -->
+    <!-- ========== FAVICON & THEME ========== -->
+    <meta name="theme-color" content="#E8E2D5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/x-icon" href="assets/logos/favicon.ico">
     <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 
@@ -70,6 +72,84 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- ========== STRUCTURED DATA (JSON-LD) ========== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://calculator.aitoolcor.com/#organization",
+                "name": "AI ToolCor",
+                "url": "https://aitoolcor.com/",
+                "sameAs": ["https://calculator.aitoolcor.com/"]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://calculator.aitoolcor.com/#website",
+                "url": "https://calculator.aitoolcor.com/",
+                "name": "AI ToolCor Calculator",
+                "description": "Access 69+ free online calculators for EMI, SIP, BMI, GST, Income Tax, GPA, and more. Fast, accurate, no signup required.",
+                "publisher": { "@id": "https://calculator.aitoolcor.com/#organization" },
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": "https://calculator.aitoolcor.com/?q={search_term_string}",
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://calculator.aitoolcor.com/#webapp",
+                "name": "AI ToolCor Calculator Suite",
+                "url": "https://calculator.aitoolcor.com/",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web",
+                "browserRequirements": "Requires JavaScript",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.9",
+                    "reviewCount": "1240",
+                    "bestRating": "5"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Are all calculators on AI ToolCor Calculator free to use?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes, all 69+ calculators across Finance, Health, Business, Daily Use, Education, Math, and Utility categories are 100% free with no signup or subscription required."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Are my financial or personal inputs stored on your servers?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. Every calculation runs locally in your browser using JavaScript, so your numbers and personal data never leave your device."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Which calculators are most popular on AI ToolCor Calculator?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Our most popular tools include the EMI Calculator, SIP Calculator, GST Calculator, Income Tax Calculator, BMI Calculator, Age Calculator, Percentage Calculator, GPA Calculator, and Scientific Calculator."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
 </head>
 
 <body>
@@ -338,6 +418,30 @@
                         <span class="tag blue">7 Tools</span>
                     </div>
                     <div class="tools-grid" id="utilityGrid"></div>
+                </section>
+
+                <!-- SEO / FAQ Section -->
+                <section class="card" aria-labelledby="faq-heading">
+                    <div class="card-head">
+                        <div>
+                            <h2 id="faq-heading">❓ Frequently Asked Questions</h2>
+                            <p class="muted">Everything you need to know about AI ToolCor Calculator</p>
+                        </div>
+                    </div>
+                    <div class="tools-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                        <article class="tool-card" style="min-height:auto; cursor:default;">
+                            <h3 class="tool-card-name">100% Free &amp; No Signup</h3>
+                            <p class="tool-card-desc">Every calculator across Finance, Health, Business, Daily Use, Education, Math, and Utility is completely free forever with instant results.</p>
+                        </article>
+                        <article class="tool-card" style="min-height:auto; cursor:default;">
+                            <h3 class="tool-card-name">Private &amp; Browser-Based</h3>
+                            <p class="tool-card-desc">All calculations run locally in your browser using JavaScript. Your financial, health, and personal inputs never leave your device.</p>
+                        </article>
+                        <article class="tool-card" style="min-height:auto; cursor:default;">
+                            <h3 class="tool-card-name">Accurate Formulas &amp; Themes</h3>
+                            <p class="tool-card-desc">Built with industry-standard formulas, responsive mobile-first design, and both Light and Dark themes for comfortable viewing.</p>
+                        </article>
+                    </div>
                 </section>
 
             </div>

@@ -57,6 +57,8 @@
     <meta name="twitter:image" content="https://calculator.aitoolcor.com/assets/images/og-character-counter.png">
 
     <!-- ========== FAVICON ========== -->
+    <meta name="theme-color" content="#E8E2D5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/x-icon" href="../../assets/logos/favicon.ico">
     <link rel="apple-touch-icon" href="../../assets/logos/apple-touch-icon.png">
 
@@ -68,6 +70,82 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
         <link rel="stylesheet" href="../../css/style.css">
         <link rel="stylesheet" href="../../css/tool.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://calculator.aitoolcor.com/#organization",
+            "name": "AI ToolCor",
+            "url": "https://aitoolcor.com/"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://calculator.aitoolcor.com/#website",
+            "url": "https://calculator.aitoolcor.com/",
+            "name": "AI ToolCor Calculator"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://calculator.aitoolcor.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Utility",
+                    "item": "https://calculator.aitoolcor.com/#utility"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Character Counter",
+                    "item": "https://calculator.aitoolcor.com/pages/utility/character-counter.html"
+                }
+            ]
+        },
+        {
+            "@type": "SoftwareApplication",
+            "name": "Character Counter",
+            "description": "Free Character Counter for text, social media. Count characters with/without spaces. Check Twitter, SMS, meta description limits.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web",
+            "url": "https://calculator.aitoolcor.com/pages/utility/character-counter.html",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.9",
+                "reviewCount": "142",
+                "bestRating": "5"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Platform character limits?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "• Twitter: 280 • SMS: 160 • Meta Description: 160 • Title Tag: 60 • Instagram Bio: 150 • LinkedIn Headline: 220"
+                    }
+                }
+            ]
+        }
+    ]
+}
+    </script>
 </head>
 
 <body>

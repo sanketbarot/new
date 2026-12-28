@@ -1067,3 +1067,48 @@
     transition: left 0.5s ease;
     z-index: 2;
 }
+
+/* ============================================
+   DARK THEME OVERRIDES FOR TOOL PAGES
+   ============================================ */
+[data-theme="dark"] .tool-page-header {
+    border-color: var(--border-soft);
+}
+
+[data-theme="dark"] .tool-page-icon.green  { color: #34D399; }
+[data-theme="dark"] .tool-page-icon.pink   { color: #F472B6; }
+[data-theme="dark"] .tool-page-icon.blue   { color: #60A5FA; }
+[data-theme="dark"] .tool-page-icon.peach  { color: #FB923C; }
+[data-theme="dark"] .tool-page-icon.purple { color: #A78BFA; }
+[data-theme="dark"] .tool-page-icon.yellow { color: #FACC15; }
+
+[data-theme="dark"] .tool-badge-pill.popular {
+    background: #F1F5F9;
+    color: #0B0F17;
+}
+
+[data-theme="dark"] .tool-badge-pill.new {
+    background: rgba(52, 211, 153, 0.2);
+    color: #34D399;
+}
+
+[data-theme="dark"] .form-input,
+[data-theme="dark"] select.form-input,
+[data-theme="dark"] textarea.form-input {
+    background: #0F172A;
+    color: var(--ink);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .result-card,
+[data-theme="dark"] .faq-item,
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .table-wrap {
+    background: var(--card-glass);
+    border-color: var(--border-soft);
+}
+
+[data-theme="dark"] .gst-split-pct {
+    background: #F1F5F9;
+    color: #0B0F17;
+}

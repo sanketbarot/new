@@ -12,32 +12,6 @@ let trendDays = 7;
 const TRACKER_KEY = 'aitoolcor_analytics';
 const TOOLS_STORAGE_KEY = 'aitoolcor_tools_data';
 const SETTINGS_KEY = 'aitoolcor_settings';
-const THEME_KEY = 'aitoolcor_theme';
-
-// ===== Theme Management (Light Default) =====
-function getPreferredTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    return saved === 'dark' ? 'dark' : 'light';
-}
-
-function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_KEY, theme);
-    const btn = document.getElementById('themeToggle');
-    if (btn) {
-        btn.innerHTML = theme === 'dark'
-            ? '<i class="fa-solid fa-sun"></i><span class="hide-sm">Light</span>'
-            : '<i class="fa-solid fa-moon"></i><span class="hide-sm">Dark</span>';
-        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-}
-
-function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-}
-
-applyTheme(getPreferredTheme());
 
 // ===== Auth Check =====
 function checkDashboardAuth() {
@@ -806,7 +780,8 @@ function initDashboard() {
     if (dashboardInitialized) return;
     dashboardInitialized = true;
     if (!checkDashboardAuth()) return;
-    applyTheme(getPreferredTheme());
+    localStorage.removeItem('aitoolcor_theme');
+    document.documentElement.removeAttribute('data-theme');
     renderDashboard();
     loadSeoReport();
     startAutoRefresh();

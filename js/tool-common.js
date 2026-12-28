@@ -138,44 +138,193 @@ function renderRelatedTools(currentSlug, category, count = 6) {
 
 window.renderRelatedTools = renderRelatedTools;
 
-// ===== Theme Management =====
-function getPreferredTheme() {
-    const saved = localStorage.getItem('aitoolcor_theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+// ===== Range Slider Live Orange Fill =====
+function updateRangeFill(rangeEl) {
+    if (!rangeEl) return;
+    const min = parseFloat(rangeEl.min) || 0;
+    const max = parseFloat(rangeEl.max) || 100;
+    const val = parseFloat(rangeEl.value) || 0;
+    const pct = max > min ? Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100)) : 0;
+    rangeEl.style.setProperty('--range-pct', pct.toFixed(2) + '%');
 }
 
-function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('aitoolcor_theme', theme);
-    const btn = document.getElementById('themeToggle');
-    if (btn) {
-        btn.innerHTML = theme === 'dark'
-            ? '<i class="fa-solid fa-sun"></i><span class="hide-sm">Light</span>'
-            : '<i class="fa-solid fa-moon"></i><span class="hide-sm">Dark</span>';
-        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+function syncAllRangeFills() {
+    document.querySelectorAll('input[type="range"]').forEach(updateRangeFill);
+}
+
+function initRangeFills() {
+    syncAllRangeFills();
+    setTimeout(syncAllRangeFills, 60);
+    document.addEventListener('input', (e) => {
+        if (e.target && e.target.type === 'range') {
+            updateRangeFill(e.target);
+        } else {
+            syncAllRangeFills();
+        }
+    });
+    document.addEventListener('change', syncAllRangeFills);
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('button')) {
+            setTimeout(syncAllRangeFills, 10);
+        }
+    });
+}
+
+window.updateRangeFill = updateRangeFill;
+window.syncAllRangeFills = syncAllRangeFills;
+
+// ===== Auto-Save & Restore Tool Inputs =====
+function getToolSlug() {
+    return window.location.pathname.split('/').pop().replace('.html', '') || 'tool';
+}
+
+function initAutoSaveInputs() {
+    const inputCard = document.querySelector('.tool-card-input');
+    if (!inputCard) return;
+    const key = 'aitoolcor_inputs_' + getToolSlug();
+    const fields = inputCard.querySelectorAll('input[id], select[id], textarea[id]');
+    if (!fields.length) return;
+
+    // Restore saved values
+    try {
+        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+        if (saved && typeof saved === 'object') {
+            fields.forEach(el => {
+                if (Object.prototype.hasOwnProperty.call(saved, el.id)) {
+                    if (el.type === 'checkbox' || el.type === 'radio') {
+                        el.checked = Boolean(saved[el.id]);
+                    } else {
+                        el.value = saved[el.id];
+                    }
+                }
+            });
+            setTimeout(() => {
+                fields[0].dispatchEvent(new Event('input', { bubbles: true }));
+                syncAllRangeFills();
+            }, 30);
+        }
+    } catch { /* ignore */ }
+
+    // Save on change/input
+    const saveAll = () => {
+        const data = {};
+        fields.forEach(el => {
+            data[el.id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+        });
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* ignore */ }
+    };
+
+    inputCard.addEventListener('input', saveAll);
+    inputCard.addEventListener('change', saveAll);
+
+    // Clear saved inputs when Reset button is clicked
+    const resetBtn = inputCard.querySelector('.btn-reset');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            localStorage.removeItem(key);
+            setTimeout(syncAllRangeFills, 20);
+        });
     }
 }
 
-function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
-    applyTheme(current === 'dark' ? 'light' : 'dark');
+// ===== Smart Calculation History =====
+function getCalcHistoryKey() {
+    return 'aitoolcor_history_' + getToolSlug();
 }
 
-window.toggleTheme = toggleTheme;
-applyTheme(getPreferredTheme());
+function loadCalcHistory() {
+    try {
+        return JSON.parse(localStorage.getItem(getCalcHistoryKey()) || '[]');
+    } catch { return []; }
+}
+
+function saveCurrentCalculation() {
+    const mainVal = document.querySelector('.result-main-value');
+    const mainLabel = document.querySelector('.result-main-label');
+    if (!mainVal) return;
+
+    const valueText = mainVal.textContent.trim();
+    if (!valueText || valueText === 'Error') return;
+    const labelText = mainLabel ? mainLabel.textContent.trim() : 'Result';
+
+    const history = loadCalcHistory();
+    const entry = {
+        label: labelText,
+        value: valueText,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+
+    if (history.length && history[0].value === entry.value && history[0].label === entry.label) {
+        showToast('Already saved in history');
+        return;
+    }
+
+    const updated = [entry, ...history].slice(0, 5);
+    try { localStorage.setItem(getCalcHistoryKey(), JSON.stringify(updated)); } catch { /* ignore */ }
+    renderCalcHistory();
+    showToast('📌 Saved to recent history!');
+}
+
+function clearCalcHistory() {
+    localStorage.removeItem(getCalcHistoryKey());
+    renderCalcHistory();
+    showToast('🗑️ History cleared');
+}
+
+function renderCalcHistory() {
+    const list = document.getElementById('calcHistoryList');
+    if (!list) return;
+    const history = loadCalcHistory();
+    if (!history.length) {
+        list.innerHTML = '<p class="calc-history-empty">No saved calculations yet. Click "Save Result" to pin your result.</p>';
+        return;
+    }
+    list.innerHTML = history.map(item => `
+        <div class="calc-history-item">
+            <div>
+                <span class="ch-label">${item.label}</span>
+                <strong class="ch-value">${item.value}</strong>
+            </div>
+            <div class="ch-right">
+                <span class="ch-time">${item.time}</span>
+                <button type="button" class="ch-copy" onclick="copyToClipboard('${item.value.replace(/'/g, "\\'")}', '✅ Copied!')" title="Copy">
+                    <i class="fa-solid fa-copy"></i>
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function initCalcHistory() {
+    const resultCard = document.querySelector('.tool-card-result');
+    if (!resultCard || document.getElementById('calcHistoryBox')) return;
+
+    const box = document.createElement('div');
+    box.id = 'calcHistoryBox';
+    box.className = 'calc-history-box';
+    box.innerHTML = `
+        <div class="ch-header">
+            <span><i class="fa-solid fa-clock-rotate-left"></i> Recent History</span>
+            <div class="ch-actions">
+                <button type="button" class="ch-btn save" onclick="saveCurrentCalculation()"><i class="fa-solid fa-bookmark"></i> Save Result</button>
+                <button type="button" class="ch-btn" onclick="clearCalcHistory()" title="Clear history"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+        <div id="calcHistoryList" class="calc-history-list"></div>
+    `;
+    resultCard.appendChild(box);
+    renderCalcHistory();
+}
+
+window.saveCurrentCalculation = saveCurrentCalculation;
+window.clearCalcHistory = clearCalcHistory;
 
 document.addEventListener('DOMContentLoaded', function () {
-    const actions = document.querySelector('.topbar-actions');
-    if (actions && !document.getElementById('themeToggle')) {
-        const btn = document.createElement('button');
-        btn.id = 'themeToggle';
-        btn.className = 'theme-toggle';
-        btn.type = 'button';
-        btn.onclick = toggleTheme;
-        actions.prepend(btn);
-    }
-    applyTheme(getPreferredTheme());
+    localStorage.removeItem('aitoolcor_theme');
+    document.documentElement.removeAttribute('data-theme');
+    initRangeFills();
+    initAutoSaveInputs();
+    initCalcHistory();
 });
 
 // ===== Keyboard =====

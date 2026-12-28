@@ -41,12 +41,7 @@
 }
 
 .tool-page-header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
-    animation: shine 4s infinite;
-    pointer-events: none;
+    display: none;
 }
 
 .tool-page-icon {
@@ -93,7 +88,7 @@
     flex-shrink: 0;
 }
 
-.tool-badge-pill.popular { background: var(--ink); color: var(--yellow-deep); }
+.tool-badge-pill.popular { background: var(--accent-soft, #FFF3E8); color: var(--accent-deep, #EA580C); border: 1px solid rgba(251, 146, 60, 0.3); }
 .tool-badge-pill.new     { background: var(--green); color: #166534; }
 
 /* ===== TOOL GRID LAYOUT ===== */
@@ -106,9 +101,7 @@
 
 /* ===== INPUT CARD ===== */
 .tool-card-input {
-    background: var(--card-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.96);
     border-radius: var(--r-lg);
     padding: 24px;
     border: 1px solid var(--border-soft);
@@ -202,9 +195,9 @@
 }
 
 .quick-btn:hover {
-    background: var(--ink);
+    background: var(--accent-grad, linear-gradient(135deg, #FFA94D 0%, #FB923C 100%));
     color: white;
-    border-color: var(--ink);
+    border-color: transparent;
 }
 
 /* ===== BUTTON GROUP ===== */
@@ -262,9 +255,7 @@
 
 /* ===== RESULT CARD ===== */
 .tool-card-result {
-    background: var(--card-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.96);
     border-radius: var(--r-lg);
     padding: 24px;
     border: 1px solid var(--border-soft);
@@ -907,7 +898,7 @@
 }
 
 .gst-btn.active {
-    background: var(--ink);
+    background: var(--accent-grad, linear-gradient(135deg, #FFA94D 0%, #FB923C 100%));
     color: white;
 }
 
@@ -935,9 +926,9 @@
 }
 
 .gst-rate-btn.active {
-    background: var(--ink);
+    background: var(--accent-grad, linear-gradient(135deg, #FFA94D 0%, #FB923C 100%));
     color: white;
-    border-color: var(--ink);
+    border-color: transparent;
 }
 
 .gst-split {
@@ -975,8 +966,8 @@
 
 .gst-split-pct {
     font-size: 11px;
-    color: white;
-    background: var(--ink);
+    color: var(--accent-deep, #EA580C);
+    background: var(--accent-soft, #FFF3E8);
     padding: 3px 10px;
     border-radius: var(--r-pill);
     font-weight: 700;
@@ -1069,47 +1060,110 @@
     z-index: 2;
 }
 
-/* ============================================
-   DARK THEME OVERRIDES FOR TOOL PAGES
-   ============================================ */
-[data-theme="dark"] .tool-page-header {
-    border-color: var(--border-soft);
+/* ===== Smart Calculation History ===== */
+.calc-history-box {
+    background: var(--bg-soft, #FFF7EE);
+    border: 1px solid var(--border-line);
+    border-radius: var(--r-md);
+    padding: 14px 16px;
 }
 
-[data-theme="dark"] .tool-page-icon.green  { color: #34D399; }
-[data-theme="dark"] .tool-page-icon.pink   { color: #F472B6; }
-[data-theme="dark"] .tool-page-icon.blue   { color: #60A5FA; }
-[data-theme="dark"] .tool-page-icon.peach  { color: #FB923C; }
-[data-theme="dark"] .tool-page-icon.purple { color: #A78BFA; }
-[data-theme="dark"] .tool-page-icon.yellow { color: #FACC15; }
-
-[data-theme="dark"] .tool-badge-pill.popular {
-    background: #F1F5F9;
-    color: #0B0F17;
-}
-
-[data-theme="dark"] .tool-badge-pill.new {
-    background: rgba(52, 211, 153, 0.2);
-    color: #34D399;
-}
-
-[data-theme="dark"] .form-input,
-[data-theme="dark"] select.form-input,
-[data-theme="dark"] textarea.form-input {
-    background: #0F172A;
+.ch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--ink);
-    border-color: rgba(255, 255, 255, 0.12);
 }
 
-[data-theme="dark"] .result-card,
-[data-theme="dark"] .faq-item,
-[data-theme="dark"] .info-card,
-[data-theme="dark"] .table-wrap {
-    background: var(--card-glass);
-    border-color: var(--border-soft);
+.ch-header i {
+    color: var(--accent, #FB923C);
 }
 
-[data-theme="dark"] .gst-split-pct {
-    background: #F1F5F9;
-    color: #0B0F17;
+.ch-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.ch-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #FFFFFF;
+    color: var(--gray-700);
+    border: 1px solid var(--border-line);
+    transition: all 0.2s;
+}
+
+.ch-btn.save {
+    background: var(--accent-soft, #FFF3E8);
+    color: var(--accent-deep, #EA580C);
+    border-color: rgba(251, 146, 60, 0.35);
+}
+
+.ch-btn:hover {
+    transform: translateY(-1px);
+}
+
+.calc-history-empty {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.calc-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calc-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 1px solid var(--border-line);
+    border-radius: var(--r-sm);
+    padding: 9px 12px;
+}
+
+.ch-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+}
+
+.ch-value {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.ch-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ch-time {
+    font-size: 11px;
+    color: var(--gray-400);
+}
+
+.ch-copy {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-soft, #FFF7EE);
+    color: var(--accent-deep, #EA580C);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
 }

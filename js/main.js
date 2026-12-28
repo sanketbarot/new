@@ -307,45 +307,6 @@ function listenForAdminChanges() {
 }
 
 // ===== Theme Management =====
-function getPreferredTheme() {
-    const saved = localStorage.getItem('aitoolcor_theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('aitoolcor_theme', theme);
-    const btn = document.getElementById('themeToggle');
-    if (btn) {
-        btn.innerHTML = theme === 'dark'
-            ? '<i class="fa-solid fa-sun"></i><span class="hide-sm">Light</span>'
-            : '<i class="fa-solid fa-moon"></i><span class="hide-sm">Dark</span>';
-        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-}
-
-function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-}
-
-function initThemeToggle() {
-    applyTheme(getPreferredTheme());
-    const actions = document.querySelector('.topbar-actions');
-    if (actions && !document.getElementById('themeToggle')) {
-        const btn = document.createElement('button');
-        btn.id = 'themeToggle';
-        btn.className = 'theme-toggle';
-        btn.type = 'button';
-        btn.onclick = toggleTheme;
-        actions.prepend(btn);
-        applyTheme(getPreferredTheme());
-    }
-}
-
-applyTheme(getPreferredTheme());
-
 // ===== Initialize =====
 function init() {
     console.log('🚀 AI ToolCor Calculator - Initializing...');
@@ -355,7 +316,8 @@ function init() {
         return;
     }
     
-    initThemeToggle();
+    localStorage.removeItem('aitoolcor_theme');
+    document.documentElement.removeAttribute('data-theme');
     renderHomepage();
     initScrollSpy();
     initFloatBtn();
@@ -374,7 +336,6 @@ window.filterCategory = filterCategory;
 window.toggleSidebar = toggleSidebar;
 window.closeSidebar = closeSidebar;
 window.scrollToTop = scrollToTop;
-window.toggleTheme = toggleTheme;
 
 // ===== Run =====
 if (document.readyState === 'loading') {
